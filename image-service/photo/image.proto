@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package image;
+
+service ImageService {
+  rpc UploadImage (UploadImageRequest) returns (UploadImageResponse) {}
+  rpc GetLastImage (GetLastImageRequest) returns (GetLastImageResponse) {}
+}
+
+message UploadImageRequest {
+  bytes data = 1;
+  string name = 2;
+  int32 userId = 3;
+}
+
+message UploadImageResponse {
+  int32 id = 1;
+  string status = 2;
+}
+
+message GetLastImageRequest {
+  int32 userId = 1;
+}
+
+message GetLastImageResponse {
+  int32 id = 1;
+  string originalName = 2;
+  string filePath = 3;
+  string status = 4;
+  int32 width = 5;
+  int32 height = 6;
+  string uploadedAt = 7;
+}
